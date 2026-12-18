@@ -1181,6 +1181,29 @@ struct TriangulatorComplexTest : ui::Buildable
 		DumpResult();
 	}
 
+	void DoTest_RectAndHoleRectOverlapAcross()
+	{
+		using namespace ui;
+		PolyAndHoles pnh;
+		pnh.mainpoly = { Vec2f(200, 200), Vec2f(500, 200), Vec2f(500, 400), Vec2f(200, 400) };
+		pnh.holepolys.Append({ Vec2f(300, 150), Vec2f(400, 150), Vec2f(400, 450), Vec2f(300, 450) });
+
+		InitPNH(pnh);
+		DumpResult();
+	}
+
+	void DoTest_RectAnd2XHoleRectOverlapAcross()
+	{
+		using namespace ui;
+		PolyAndHoles pnh;
+		pnh.mainpoly = { Vec2f(200, 200), Vec2f(500, 200), Vec2f(500, 400), Vec2f(200, 400) };
+		pnh.holepolys.Append({ Vec2f(250, 150), Vec2f(300, 150), Vec2f(300, 450), Vec2f(250, 450) });
+		pnh.holepolys.Append({ Vec2f(400, 150), Vec2f(450, 150), Vec2f(450, 450), Vec2f(400, 450) });
+
+		InitPNH(pnh);
+		DumpResult();
+	}
+
 	void DoTest_RectAndCutterRectEdgeOvrUP()
 	{
 		using namespace ui;
@@ -1296,6 +1319,8 @@ struct TriangulatorComplexTest : ui::Buildable
 			if (ui::imButton("Rect + hole rect peeking out")) DoTest_RectAndHoleRectPeekingOut();
 			if (ui::imButton("Rect + hole rect edge overlap")) DoTest_RectAndHoleRectEdgeOverlap();
 			if (ui::imButton("Rect + hole rect (2x) edge overlap")) DoTest_RectAndHoleRectEdgeOverlap2X();
+			if (ui::imButton("Rect + hole rect overlap across")) DoTest_RectAndHoleRectOverlapAcross();
+			if (ui::imButton("Rect + 2x hole rect overlap across")) DoTest_RectAnd2XHoleRectOverlapAcross();
 			if (ui::imButton("Rect + cutter rect edge ovr + UP")) DoTest_RectAndCutterRectEdgeOvrUP();
 			if (ui::imButton("Rect + overlapping hole rects")) DoTest_RectAndOverlappingHoleRects();
 			if (ui::imButton("Rect + bigger hole cover")) DoTest_RectBiggerHoleCover();
